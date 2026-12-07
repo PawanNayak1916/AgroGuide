@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroGuide | Smart Farming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="page">
+        <nav class="navbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">🌱</span>
+                <span>Agro<span class="brand-light">Guide</span></span>
+            </a>
+            <span class="nav-badge">SMART FARMING</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">🌿 GROW SMARTER</span>
+                <h1>Better crops.<br><span>Better future.</span></h1>
+                <p>
+                    Get crop suggestions based on your location,
+                    soil type and weather conditions.
+                </p>
+                <div class="hero-points">
+                    <span>✓ Easy to use</span>
+                    <span>✓ Weather-aware</span>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="sun"></div>
+                <div class="plant">🌾</div>
+                <div class="art-label">Grow with confidence</div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR FARM ASSISTANT</span>
+                    <h2>Find the right crop</h2>
+                    <p>Enter a few details to get started.</p>
+                </div>
+                <div class="step-badge">01 / 01</div>
+            </div>
+
+            <form id="cropForm">
+                <div class="field">
+                    <label for="location">📍 Your location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter your city, e.g. Bokaro"
+                        autocomplete="address-level2"
+                        required
+                    >
+                    <button type="button" class="location-btn"
+                        onclick="getLocation()">
+                        ◎ Use my current location
+                    </button>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="soil">🌍 Soil type</label>
+                        <select id="soil" required>
+                            <option value="">Choose soil</option>
+                            <option value="clay">Clay soil</option>
+                            <option value="sandy">Sandy soil</option>
+                            <option value="loamy">Loamy soil</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="weather">☀️ Weather</label>
+                        <select id="weather" required>
+                            <option value="">Choose weather</option>
+                            <option value="hot">Hot</option>
+                            <option value="rainy">Rainy</option>
+                            <option value="cold">Cold</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Get Crop Suggestions <span>→</span>
+                </button>
+            </form>
+
+            
+<div id="result" class="result-card" aria-live="polite">
+    <p id="resultStatus" class="result-status" role="status"></p>
+    <div class="crop-result" id="cropResult" hidden>
+
+        <div class="result-header">
+            <span class="result-icon">🌱</span>
+            <div>
+                <span class="result-label">
+                    YOUR FARMING RECOMMENDATION
+                </span>
+                <h2>Recommended Crop</h2>
+            </div>
+        </div>
+
+        <div id="cropName" class="crop-name"></div>
+
+        <div class="detail-box">
+            <span>🌡️</span>
+            <div>
+                <span class="detail-label">Temperature</span>
+                <h3 id="cropTemperature"></h3>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <span>💡</span>
+            <div>
+                <h3>Farming Tip</h3>
+                <p id="cropTip"></p>
+            </div>
+        </div>
+
+        <div class="result-footer">
+            <span id="resultLocation"></span>
+            <span>AgroGuide 🌿</span>
+        </div>
+
+    </div>
+</div>
+
+        </section>
+
+        <footer>
+            <span>🌱 AgroGuide</span>
+            <span>Growing a greener tomorrow.</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.getElementById("cropForm").addEventListener(
+            "submit",
+            function(event) {
+                event.preventDefault();
+                suggestCrop();
+            }
+        );
+    </script>
+</body>
+</html>
